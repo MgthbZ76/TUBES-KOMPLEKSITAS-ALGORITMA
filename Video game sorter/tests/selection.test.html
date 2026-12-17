@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Selection Sort</title>
+</head>
+<body>
+
+    <h1>Testing Selection Sort</h1>
+    <pre id="output"></pre>
+
+    <script type="module">
+
+        import { selectionSort }
+            from "../javascript/SelectionSort/SelectionSort.js";
+        const output = document.getElementById("output");
+
+        function log(message) {
+            output.textContent += message + "\n";
+        }
+
+        function assert(condition, message) {
+            if (!condition) {
+                throw new Error("GAGAL: " + message);
+            }
+
+            log("BERHASIL: " + message);
+        }
+
+
+        // Memeriksa apakah data telah terurut
+        function isSorted(data, order = "asc") {
+
+            for (let i = 1; i < data.length; i++) {
+
+                const previous = data[i - 1];
+                const current = data[i];
+
+                if (order === "asc") {
+
+                    if (previous.Year > current.Year) {
+                        return false;
+                    }
+
+                } else {
+
+                    if (previous.Year < current.Year) {
+                        return false;
+                    }
+                }
+
+                // Tie-breaker tetap Rank ascending
+                if (
+                    previous.Year === current.Year &&
+                    previous.Rank > current.Rank
+                ) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+
+        const sampleGames = [
+            {
+                Rank: 30,
+                Name: "Game A",
+                Year: 2005,
+                Genre: "Action",
+                Global_Sales: 5.5
+            },
+            {
+                Rank: 10,
+                Name: "Game B",
+                Year: 1998,
+                Genre: "Sports",
+                Global_Sales: 8.2
+            },
+            {
+                Rank: 40,
+                Name: "Game C",
+                Year: 2010,
+                Genre: "Adventure",
+                Global_Sales: 2.4
+            },
+            {
+                Rank: 20,
+                Name: "Game D",
+                Year: 2005,
+                Genre: "Racing",
+                Global_Sales: 3.1
+            }
+        ];
+
+
+        // TEST 1: Ascending
+        const ascData = sampleGames.slice();
+
+        const ascResult = selectionSort(ascData, "asc");
+
+        assert(
+            isSorted(ascResult.sortedData, "asc"),
+            "Ascending berhasil"
+        );
+
+
+        // TEST 2: Descending
+        const descData = sampleGames.slice();
+
+        const descResult = selectionSort(descData, "desc");
+
+        assert(
+            isSorted(descResult.sortedData, "desc"),
+            "Descending berhasil"
+        );
+
+
+        // TEST 3: Data kosong
+        const emptyResult = selectionSort([], "asc");
+
+        assert(
+            emptyResult.comparisons === 0 &&
+            emptyResult.swaps === 0,
+            "Data kosong berhasil ditangani"
+        );
+
+
+        // TEST 4: Satu elemen
+        const singleResult = selectionSort([
+            {
+                Rank: 1,
+                Name: "Game A",
+                Year: 2000
+            }
+        ]);
+
+        assert(
+            singleResult.comparisons === 0,
+            "Satu data berhasil ditangani"
+        );
+
+
+        // TEST 5: Data sudah terurut
+        const sortedGames = [
+            { Rank: 10, Name: "A", Year: 1998 },
+            { Rank: 20, Name: "B", Year: 2005 },
+            { Rank: 30, Name: "C", Year: 2010 }
+        ];
+
+        const sortedResult = selectionSort(
+            sortedGames.slice(),
+            "asc"
+        );
+
+        assert(
+            isSorted(sortedResult.sortedData),
+            "Data sudah terurut tetap benar"
+        );
+
+        assert(
+            sortedResult.comparisons === 3,
+            "Worst case 3 data menghasilkan 3 comparisons"
+        );
+
+
+        // TEST 6: Memastikan atribut tidak hilang
+        const firstGame = ascResult.sortedData[0];
+
+        assert(
+            firstGame.Name === "Game B" &&
+            firstGame.Global_Sales === 8.2 &&
+            firstGame.Genre === "Sports",
+            "Informasi game tetap utuh setelah sorting"
+        );
+
+
+        // TEST 7: Menguji dataset 1000 game
+        const response = await fetch(
+            "../data/games_1000.json"
+        );
+
+        if (!response.ok) {
+            throw new Error("Dataset JSON gagal dimuat!");
+        }
+
+        const games = await response.json();
+
+        const workingData = games.slice();
+
+        const result1000 = selectionSort(
+            workingData,
+            "asc"
+        );
+
+        assert(
+            isSorted(result1000.sortedData, "asc"),
+            "Dataset 1000 game berhasil diurutkan"
+        );
+
+        log("\nJumlah data: " + games.length);
+
+        log(
+            "Comparisons: " +
+            result1000.comparisons
+        );
+
+        log(
+            "Swaps: " +
+            result1000.swaps
+        );
+
+        console.table(
+            result1000.sortedData.slice(0, 10)
+        );
+
+        log("\nSELURUH PENGUJIAN SELESAI!");
+
+    </script>
+
+</body>
+</html>
