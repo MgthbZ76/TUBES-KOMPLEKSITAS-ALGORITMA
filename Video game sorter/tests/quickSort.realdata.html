@@ -1,0 +1,1700 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Video Game Sorter | Game Insights</title>
+
+    <style>
+        /* =================================
+           1. GLOBAL STYLE
+        ================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #F1F5F9;
+            color: #172554;
+            min-height: 100vh;
+        }
+
+        button,
+        select {
+            font: inherit;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 28px 24px 50px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+
+        /* =================================
+           2. HEADER
+        ================================= */
+
+        .topbar {
+            background: #101D36;
+            color: white;
+            padding: 17px 0;
+        }
+
+        .topbar-content {
+            max-width: 1250px;
+            margin: auto;
+            padding: 0 24px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            background: #2DD4BF;
+            color: #10233B;
+            border-radius: 11px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-weight: 800;
+            font-size: 19px;
+        }
+
+        .brand-name {
+            font-size: 14px;
+            font-weight: 750;
+            letter-spacing: 1px;
+        }
+
+        .brand-subtitle {
+            font-size: 11px;
+            color: #9FB1CC;
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+
+        .dataset-badge {
+            font-size: 11px;
+            background: rgba(45, 212, 191, 0.13);
+            color: #5EEAD4;
+            border: 1px solid rgba(45, 212, 191, 0.3);
+            padding: 8px 13px;
+            border-radius: 30px;
+        }
+
+
+        /* =================================
+           3. HERO SECTION
+        ================================= */
+
+        .hero {
+            background:
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(45, 212, 191, 0.17),
+                    transparent 30%
+                ),
+                linear-gradient(120deg, #101D36, #193657);
+
+            color: white;
+            padding: 42px;
+            border-radius: 20px;
+            margin-top: 28px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+
+            overflow: hidden;
+        }
+
+        .eyebrow {
+            color: #5EEAD4;
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            line-height: 1.15;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #5EEAD4;
+        }
+
+        .hero-description {
+            color: #B8C8DC;
+            max-width: 560px;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .hero-tags {
+            display: flex;
+            gap: 9px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .hero-tag {
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 30px;
+            font-size: 11px;
+            color: #D5E2EF;
+        }
+
+        .hero-visual {
+            min-width: 210px;
+            height: 150px;
+
+            display: flex;
+            justify-content: center;
+            align-items: end;
+            gap: 11px;
+
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 17px;
+        }
+
+        .hero-bar {
+            width: 27px;
+            border-radius: 7px 7px 2px 2px;
+            background: linear-gradient(
+                180deg,
+                #5EEAD4,
+                #0F766E
+            );
+        }
+
+
+        /* =================================
+           4. SECTION HEADING
+        ================================= */
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .section-heading {
+            margin-bottom: 16px;
+        }
+
+        .section-heading h2 {
+            font-size: 19px;
+            font-weight: 750;
+            color: #172554;
+        }
+
+        .section-heading p {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+
+
+        /* =================================
+           5. STATISTICS CARDS
+        ================================= */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+        }
+
+        .stat-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+
+            background: #E6FFFA;
+            color: #0F766E;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            color: #172554;
+            font-weight: 750;
+        }
+
+        .stat-note {
+            color: #94A3B8;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+
+        /* =================================
+           6. SORTING CONTROL
+        ================================= */
+
+        .control-panel {
+            background: white;
+            border: 1px solid #E2E8F0;
+            padding: 25px;
+            border-radius: 16px;
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto auto;
+            align-items: end;
+            gap: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            color: #334155;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 44px;
+            padding: 0 13px;
+
+            border: 1px solid #CBD5E1;
+            border-radius: 9px;
+
+            background: white;
+            color: #334155;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: #0D9488;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+        }
+
+        .btn {
+            height: 44px;
+            padding: 0 19px;
+            border: none;
+            border-radius: 9px;
+
+            font-weight: 650;
+            font-size: 12px;
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #0F766E;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #115E59;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #E2E8F0;
+            color: #334155;
+        }
+
+        .btn-secondary:hover {
+            background: #CBD5E1;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status {
+            margin-top: 19px;
+            background: #F0FDFA;
+            color: #0F766E;
+            padding: 12px 15px;
+            border-radius: 9px;
+            border: 1px solid #CCFBF1;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .status.error {
+            background: #FEF2F2;
+            border-color: #FECACA;
+            color: #B91C1C;
+        }
+
+
+        /* =================================
+           7. PERFORMANCE METRICS
+        ================================= */
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .metric-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .metric-card.highlight {
+            background: #102A43;
+            color: white;
+            border-color: #102A43;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: #718096;
+            margin-bottom: 12px;
+        }
+
+        .metric-card.highlight .metric-label {
+            color: #AFC5DC;
+        }
+
+        .metric-value {
+            font-size: 24px;
+            font-weight: 750;
+            color: #172554;
+        }
+
+        .metric-card.highlight .metric-value {
+            color: #5EEAD4;
+        }
+
+        .metric-unit {
+            font-size: 11px;
+            color: #94A3B8;
+            margin-top: 5px;
+        }
+
+
+        /* =================================
+           8. TABLE
+        ================================= */
+
+        .table-panel {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 19px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-header h3 {
+            font-size: 15px;
+            color: #172554;
+        }
+
+        .table-header p {
+            font-size: 11px;
+            color: #94A3B8;
+            margin-top: 5px;
+        }
+
+        .table-badge {
+            font-size: 11px;
+            color: #0F766E;
+            background: #CCFBF1;
+            padding: 7px 11px;
+            border-radius: 30px;
+            white-space: nowrap;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            max-height: 460px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+            font-size: 12px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        th {
+            background: #F1F5F9;
+            color: #475569;
+            font-weight: 700;
+            text-align: left;
+            padding: 14px 15px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        td {
+            padding: 13px 15px;
+            border-bottom: 1px solid #F1F5F9;
+            color: #475569;
+        }
+
+        tbody tr:hover {
+            background: #F0FDFA;
+        }
+
+        td.game-name {
+            color: #172554;
+            font-weight: 650;
+        }
+
+        td.year {
+            color: #0F766E;
+            font-weight: 750;
+        }
+
+        td.sales {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .empty-state {
+            padding: 30px;
+            text-align: center;
+            color: #94A3B8;
+            font-size: 13px;
+        }
+
+
+        /* =================================
+           9. FOOTER
+        ================================= */
+
+        footer {
+            text-align: center;
+            color: #94A3B8;
+            font-size: 11px;
+            padding-top: 35px;
+            line-height: 1.8;
+        }
+
+
+        /* =================================
+           10. RESPONSIVE
+        ================================= */
+
+        @media (max-width: 850px) {
+
+            .hero-visual {
+                display: none;
+            }
+
+            .stats-grid,
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .control-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .container {
+                padding: 18px 14px 35px;
+            }
+
+            .topbar-content {
+                padding: 0 14px;
+            }
+
+            .hero {
+                padding: 27px 22px;
+                margin-top: 18px;
+            }
+
+            .stats-grid,
+            .metrics-grid,
+            .control-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .control-grid .btn {
+                width: 100%;
+            }
+
+            .stat-card,
+            .metric-card {
+                padding: 14px;
+            }
+
+            .stat-value,
+            .metric-value {
+                font-size: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================
+         HEADER
+    ================================== -->
+
+    <header class="topbar">
+
+        <div class="topbar-content">
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    VG
+                </div>
+
+                <div>
+                    <div class="brand-name">
+                        GAME INSIGHTS
+                    </div>
+
+                    <div class="brand-subtitle">
+                        VIDEO GAME SORTER
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="dataset-badge">
+                ● LOCAL DATA
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <!-- =================================
+             HERO
+        ================================== -->
+
+        <section class="hero">
+
+            <div>
+
+                <div class="eyebrow">
+                    ALGORITHM LAB · VIDEO GAME SALES
+                </div>
+
+                <h1>
+                    Sort the timeline.<br>
+                    <span>Read the market.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Explore video game releases and regional sales
+                    performance through sorting algorithms.
+                    Compare algorithm performance while preserving
+                    every game record and its sales information.
+                </p>
+
+                <div class="hero-tags">
+
+                    <div class="hero-tag">
+                        Selection Sort
+                    </div>
+
+                    <div class="hero-tag">
+                        Quick Sort
+                    </div>
+
+                    <div class="hero-tag">
+                        Algorithm Analysis
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="hero-bar" style="height: 35%;"></div>
+                <div class="hero-bar" style="height: 55%;"></div>
+                <div class="hero-bar" style="height: 45%;"></div>
+                <div class="hero-bar" style="height: 85%;"></div>
+                <div class="hero-bar" style="height: 65%;"></div>
+                <div class="hero-bar" style="height: 100%;"></div>
+                <div class="hero-bar" style="height: 75%;"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             DATASET OVERVIEW
+        ================================== -->
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <h2>Dataset Overview</h2>
+
+                <p>
+                    Ringkasan dataset Video Game Sales yang digunakan.
+                </p>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">▦</div>
+
+                    <div class="stat-label">
+                        Total Game Records
+                    </div>
+
+                    <div class="stat-value" id="totalGames">
+                        -
+                    </div>
+
+                    <div class="stat-note">
+                        Imported dataset
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">◷</div>
+
+                    <div class="stat-label">
+                        Release Year Range
+                    </div>
+
+                    <div class="stat-value" id="yearRange">
+                        -
+                    </div>
+
+                    <div class="stat-note">
+                        Earliest - Latest release
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">◈</div>
+
+                    <div class="stat-label">
+                        Total Publishers
+                    </div>
+
+                    <div class="stat-value" id="totalPublishers">
+                        -
+                    </div>
+
+                    <div class="stat-note">
+                        Unique publishers
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">◆</div>
+
+                    <div class="stat-label">
+                        Global Sales
+                    </div>
+
+                    <div class="stat-value" id="globalSales">
+                        -
+                    </div>
+
+                    <div class="stat-note">
+                        Million units in sample
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             SORTING CONTROL
+        ================================== -->
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <h2>Sorting Configuration</h2>
+
+                <p>
+                    Pilih algoritma dan urutan pengurutan data game.
+                </p>
+
+            </div>
+
+
+            <div class="control-panel">
+
+                <div class="control-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="algorithmSelect">
+                            Sorting Algorithm
+                        </label>
+
+                        <select
+                            id="algorithmSelect"
+                            class="form-control"
+                            disabled
+                        >
+
+                            <option value="quick">
+                                Quick Sort (Recursive)
+                            </option>
+
+                            <option value="selection">
+                                Selection Sort (Iterative)
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="orderSelect">
+                            Sorting Order
+                        </label>
+
+                        <select
+                            id="orderSelect"
+                            class="form-control"
+                        >
+
+                            <option value="asc">
+                                Oldest to Newest
+                            </option>
+
+                            <option value="desc">
+                                Newest to Oldest
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        id="runButton"
+                        class="btn btn-primary"
+                        disabled
+                    >
+                        ▶ Run Sorting
+                    </button>
+
+
+                    <button
+                        id="resetButton"
+                        class="btn btn-secondary"
+                        disabled
+                    >
+                        ↻ Reset
+                    </button>
+
+
+                </div>
+
+
+                <div id="status" class="status">
+                    Preparing dataset...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             PERFORMANCE RESULT
+        ================================== -->
+
+        <section class="section" id="metricsSection" hidden>
+
+            <div class="section-heading">
+
+                <h2>Performance Results</h2>
+
+                <p>
+                    Hasil pengukuran eksekusi algoritma sorting.
+                </p>
+
+            </div>
+
+
+            <div class="metrics-grid">
+
+                <div class="metric-card highlight">
+
+                    <div class="metric-label">
+                        Execution Time
+                    </div>
+
+                    <div class="metric-value" id="executionTime">
+                        -
+                    </div>
+
+                    <div class="metric-unit">
+                        Milliseconds (ms)
+                    </div>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <div class="metric-label">
+                        Total Comparisons
+                    </div>
+
+                    <div class="metric-value" id="comparisons">
+                        -
+                    </div>
+
+                    <div class="metric-unit">
+                        Record comparisons
+                    </div>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <div class="metric-label">
+                        Total Swaps
+                    </div>
+
+                    <div class="metric-value" id="swaps">
+                        -
+                    </div>
+
+                    <div class="metric-unit">
+                        Actual element exchanges
+                    </div>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <div class="metric-label">
+                        Algorithm Used
+                    </div>
+
+                    <div class="metric-value" id="algorithmUsed">
+                        -
+                    </div>
+
+                    <div class="metric-unit">
+                        Sorting method
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             BEFORE SORTING
+        ================================== -->
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <h2>Original Dataset</h2>
+
+                <p>
+                    Preview data sebelum proses pengurutan.
+                </p>
+
+            </div>
+
+
+            <div class="table-panel">
+
+                <div class="table-header">
+
+                    <div>
+
+                        <h3>Game Records</h3>
+
+                        <p id="beforeCount">
+                            Loading records...
+                        </p>
+
+                    </div>
+
+                    <div class="table-badge">
+                        Original Data
+                    </div>
+
+                </div>
+
+
+                <div id="beforeTable" class="table-container">
+
+                    <div class="empty-state">
+                        Memuat dataset...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             AFTER SORTING
+        ================================== -->
+
+        <section class="section" id="resultSection" hidden>
+
+            <div class="section-heading">
+
+                <h2>Sorted Game Records</h2>
+
+                <p>
+                    Hasil pengurutan berdasarkan tahun rilis.
+                </p>
+
+            </div>
+
+
+            <div class="table-panel">
+
+                <div class="table-header">
+
+                    <div>
+
+                        <h3>Sorted Results</h3>
+
+                        <p id="afterCount">
+                            20 records displayed
+                        </p>
+
+                    </div>
+
+                    <div class="table-badge">
+                        Sorted Data
+                    </div>
+
+                </div>
+
+
+                <div id="afterTable" class="table-container">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             FOOTER
+        ================================== -->
+
+        <footer>
+
+            <strong>GAME INSIGHTS</strong>
+
+            <br>
+
+            Video Game Sales · Algorithm Complexity Analysis
+
+            <br>
+
+            Selection Sort & Quick Sort
+
+        </footer>
+
+
+    </main>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
+    <script type="module">
+
+        import { quickSort }
+            from "../javascript/Quicksort/Quicksort.js";
+
+
+        // =================================
+        // 1. DOM ELEMENTS
+        // =================================
+
+        const status = document.getElementById("status");
+
+        const runButton = document.getElementById("runButton");
+
+        const resetButton = document.getElementById("resetButton");
+
+        const algorithmSelect =
+            document.getElementById("algorithmSelect");
+
+        const orderSelect =
+            document.getElementById("orderSelect");
+
+        const beforeTable =
+            document.getElementById("beforeTable");
+
+        const afterTable =
+            document.getElementById("afterTable");
+
+
+        // =================================
+        // 2. DATA CONFIGURATION
+        // =================================
+
+        const columns = [
+            "Rank",
+            "Name",
+            "Year",
+            "Platform",
+            "Genre",
+            "Publisher",
+            "NA_Sales",
+            "EU_Sales",
+            "JP_Sales",
+            "Other_Sales",
+            "Global_Sales"
+        ];
+
+        let games = [];
+
+        let lastSortedData = null;
+
+
+        // =================================
+        // 3. FORMAT NUMBER
+        // =================================
+
+        function formatNumber(value) {
+
+            return Number(value).toLocaleString("id-ID");
+
+        }
+
+
+        function formatSales(value) {
+
+            const number = Number(value);
+
+            return Number.isFinite(number)
+                ? number.toFixed(2)
+                : "-";
+
+        }
+
+
+        // =================================
+        // 4. CREATE TABLE
+        // =================================
+
+        function renderTable(container, data) {
+
+            container.innerHTML = "";
+
+            if (data.length === 0) {
+
+                const empty = document.createElement("div");
+
+                empty.className = "empty-state";
+
+                empty.textContent = "Tidak ada data untuk ditampilkan.";
+
+                container.appendChild(empty);
+
+                return;
+            }
+
+
+            const table = document.createElement("table");
+
+            const thead = document.createElement("thead");
+
+            const headerRow = document.createElement("tr");
+
+
+            columns.forEach(column => {
+
+                const th = document.createElement("th");
+
+                th.textContent = column;
+
+                headerRow.appendChild(th);
+
+            });
+
+
+            thead.appendChild(headerRow);
+
+            table.appendChild(thead);
+
+
+            const tbody = document.createElement("tbody");
+
+
+            data.forEach(game => {
+
+                const row = document.createElement("tr");
+
+
+                columns.forEach(column => {
+
+                    const td = document.createElement("td");
+
+                    let value = game[column];
+
+                    if (column === "Name") {
+                        td.className = "game-name";
+                    }
+
+                    if (column === "Year") {
+                        td.className = "year";
+                    }
+
+                    if (
+                        column.includes("Sales")
+                    ) {
+                        td.classList.add("sales");
+                        value = formatSales(value);
+                    }
+
+                    if (
+                        value === null ||
+                        value === undefined
+                    ) {
+                        value = "-";
+                    }
+
+                    td.textContent = value;
+
+                    row.appendChild(td);
+
+                });
+
+
+                tbody.appendChild(row);
+
+            });
+
+
+            table.appendChild(tbody);
+
+            container.appendChild(table);
+
+        }
+
+
+        // =================================
+        // 5. CHECK SORTING RESULT
+        // =================================
+
+        function isSorted(data, order) {
+
+            for (let i = 1; i < data.length; i++) {
+
+                const previous = data[i - 1];
+
+                const current = data[i];
+
+                const previousYear = Number(previous.Year);
+
+                const currentYear = Number(current.Year);
+
+                const previousRank = Number(previous.Rank);
+
+                const currentRank = Number(current.Rank);
+
+
+                if (order === "asc") {
+
+                    if (previousYear > currentYear) {
+                        return false;
+                    }
+
+                } else {
+
+                    if (previousYear < currentYear) {
+                        return false;
+                    }
+
+                }
+
+
+                // Rank tetap ascending untuk Year yang sama
+                if (
+                    previousYear === currentYear &&
+                    previousRank > currentRank
+                ) {
+                    return false;
+                }
+
+            }
+
+            return true;
+
+        }
+
+
+        // =================================
+        // 6. DATASET OVERVIEW
+        // =================================
+
+        function updateDatasetOverview(data) {
+
+            const years = data.map(game => Number(game.Year));
+
+            const minYear = Math.min(...years);
+
+            const maxYear = Math.max(...years);
+
+
+            const publishers = new Set(
+                data.map(game => game.Publisher)
+            );
+
+
+            const totalGlobalSales = data.reduce(
+                (total, game) => {
+                    return total + Number(game.Global_Sales);
+                },
+                0
+            );
+
+
+            document.getElementById("totalGames").textContent =
+                formatNumber(data.length);
+
+            document.getElementById("yearRange").textContent =
+                minYear + " – " + maxYear;
+
+            document.getElementById("totalPublishers").textContent =
+                formatNumber(publishers.size);
+
+            document.getElementById("globalSales").textContent =
+                formatNumber(totalGlobalSales.toFixed(2)) + " M";
+
+        }
+
+
+        // =================================
+        // 7. LOAD DATASET
+        // =================================
+
+        async function loadGames() {
+
+            try {
+
+                status.className = "status";
+
+                status.textContent =
+                    "Sedang memuat dataset Video Game Sales...";
+
+
+                const response = await fetch(
+                    "../data/games_1000.json"
+                );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Gagal memuat dataset. HTTP " +
+                        response.status
+                    );
+
+                }
+
+
+                games = await response.json();
+
+
+                if (!Array.isArray(games)) {
+
+                    throw new Error(
+                        "Format dataset tidak valid!"
+                    );
+
+                }
+
+
+                if (games.length === 0) {
+
+                    throw new Error(
+                        "Dataset tidak memiliki record."
+                    );
+
+                }
+
+
+                // Validasi Year dan Rank
+                for (const game of games) {
+
+                    if (
+                        !Number.isFinite(Number(game.Year)) ||
+                        !Number.isFinite(Number(game.Rank))
+                    ) {
+
+                        throw new Error(
+                            "Ditemukan Year atau Rank tidak valid."
+                        );
+
+                    }
+
+                }
+
+
+                // Mengaktifkan tombol
+                runButton.disabled = false;
+
+                algorithmSelect.disabled = false;
+
+                resetButton.disabled = false;
+
+
+                // Statistik dataset
+                updateDatasetOverview(games);
+
+
+                // Menampilkan preview 10 data pertama
+                renderTable(
+                    beforeTable,
+                    games.slice(0, 10)
+                );
+
+
+                document.getElementById("beforeCount").textContent =
+                    formatNumber(games.length) +
+                    " records loaded · Showing first 10";
+
+
+                status.textContent =
+                    "Dataset berhasil dimuat sebanyak " +
+                    formatNumber(games.length) +
+                    " game records.";
+
+
+            } catch (error) {
+
+                status.className = "status error";
+
+                status.textContent =
+                    "ERROR: " + error.message;
+
+                console.error(error);
+
+            }
+
+        }
+
+
+        // =================================
+        // 8. RUN SORTING
+        // =================================
+
+        runButton.addEventListener("click", function () {
+
+            try {
+
+                runButton.disabled = true;
+
+                status.className = "status";
+
+                status.textContent =
+                    "Sedang menjalankan sorting...";
+
+
+                const order = orderSelect.value;
+
+                const selectedAlgorithm =
+                    algorithmSelect.value;
+
+
+                // Membuat salinan data sebelum timer
+                const workingData = games.slice();
+
+
+                // Memulai pengukuran
+                const start = performance.now();
+
+
+                let result;
+
+                if (selectedAlgorithm === "quick") {
+
+                    result = quickSort(
+                        workingData,
+                        order
+                    );
+
+                } else {
+
+                    // Selection Sort belum diintegrasikan.
+                    throw new Error(
+                        "Selection Sort belum diimplementasikan. " +
+                        "Gunakan Quick Sort sementara."
+                    );
+
+                }
+
+
+                // Mengakhiri pengukuran
+                const end = performance.now();
+
+                const executionTime = end - start;
+
+
+                // Validasi hasil
+                if (
+                    !isSorted(
+                        result.sortedData,
+                        order
+                    )
+                ) {
+
+                    throw new Error(
+                        "Hasil pengurutan tidak valid!"
+                    );
+
+                }
+
+
+                // Menyimpan hasil terakhir
+                lastSortedData = result.sortedData;
+
+
+                // Menampilkan metrik
+                document.getElementById(
+                    "executionTime"
+                ).textContent = executionTime.toFixed(4);
+
+                document.getElementById(
+                    "comparisons"
+                ).textContent = formatNumber(
+                    result.comparisons
+                );
+
+                document.getElementById(
+                    "swaps"
+                ).textContent = formatNumber(
+                    result.swaps
+                );
+
+                document.getElementById(
+                    "algorithmUsed"
+                ).textContent = "Quick Sort";
+
+
+                // Membuka section hasil
+                document.getElementById(
+                    "metricsSection"
+                ).hidden = false;
+
+                document.getElementById(
+                    "resultSection"
+                ).hidden = false;
+
+
+                // Menampilkan 20 data hasil sorting
+                renderTable(
+                    afterTable,
+                    result.sortedData.slice(0, 20)
+                );
+
+
+                document.getElementById(
+                    "afterCount"
+                ).textContent =
+                    "20 of " +
+                    formatNumber(result.sortedData.length) +
+                    " sorted records displayed";
+
+
+                status.textContent =
+                    "Berhasil! " +
+                    formatNumber(result.sortedData.length) +
+                    " game berhasil diurutkan menggunakan Quick Sort.";
+
+
+                // Scroll menuju hasil
+                document.getElementById(
+                    "metricsSection"
+                ).scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+
+            } catch (error) {
+
+                status.className = "status error";
+
+                status.textContent =
+                    "ERROR: " + error.message;
+
+                console.error(error);
+
+            } finally {
+
+                runButton.disabled = false;
+
+            }
+
+        });
+
+
+        // =================================
+        // 9. RESET
+        // =================================
+
+        resetButton.addEventListener("click", function () {
+
+            document.getElementById(
+                "metricsSection"
+            ).hidden = true;
+
+            document.getElementById(
+                "resultSection"
+            ).hidden = true;
+
+
+            orderSelect.value = "asc";
+
+            algorithmSelect.value = "quick";
+
+
+            renderTable(
+                beforeTable,
+                games.slice(0, 10)
+            );
+
+
+            status.className = "status";
+
+            status.textContent =
+                "Data dikembalikan ke kondisi awal. Siap untuk sorting.";
+
+
+            lastSortedData = null;
+
+        });
+
+
+        // =================================
+        // 10. START APPLICATION
+        // =================================
+
+        loadGames();
+
+    </script>
+
+</body>
+
+</html>
